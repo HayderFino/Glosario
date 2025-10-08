@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario de Scrum - Términos y Definiciones</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .developers {
+            font-size: 1rem;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        #searchInput:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .category-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: white;
+            border: 2px solid var(--secondary);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .glossary-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem 3rem;
+        }
+        
+        .category-section {
+            margin-bottom: 3rem;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .term-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .term-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .term-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .term-subtitle {
+            font-style: italic;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .term-description {
+            color: #555;
+        }
+        
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+            font-size: 1.2rem;
+            grid-column: 1 / -1;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .terms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Glosario de Scrum</h1>
+        <p class="subtitle">Una explicación de los términos clave de Scrum con palabras sencillas y de uso diario</p>
+        <p class="developers">Desarrollado por Hayder Fino y Mary Castellanos</p>
+    </header>
+    
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar términos de Scrum...">
+        
+        <div class="categories">
+            <button class="category-btn active" data-category="all">Todos</button>
+            <button class="category-btn" data-category="artefactos">Artefactos</button>
+            <button class="category-btn" data-category="eventos">Eventos</button>
+            <button class="category-btn" data-category="roles">Roles</button>
+            <button class="category-btn" data-category="conceptos">Conceptos</button>
+        </div>
+    </div>
+    
+    <div class="glossary-container">
+        <div class="category-section" id="artefactos">
+            <h2 class="category-title">Artefactos (Los "Papeles" o "Listas" Importantes)</h2>
+            <div class="terms-grid">
+                <div class="term-card" data-category="artefactos">
+                    <h3 class="term-title">Product Backlog</h3>
+                    <p class="term-subtitle">"Lista de Deseos" del producto</p>
+                    <p class="term-description">Es la lista principal del producto. Aquí el Dueño del Producto anota TODO lo que se le ocurre que el producto podría tener, ordenado de lo más a lo menos importante.</p>
+                </div>
+                <div class="term-card" data-category="artefactos">
+                    <h3 class="term-title">Sprint Backlog</h3>
+                    <p class="term-subtitle">"Lista de Tareas de Esta Semana (o Quincena)"</p>
+                    <p class="term-description">El equipo saca de la "Lista de Deseos" las cosas más importantes que cree que puede terminar en este período corto de trabajo (el Sprint).</p>
+                </div>
+                <div class="term-card" data-category="artefactos">
+                    <h3 class="term-title">Incremento</h3>
+                    <p class="term-subtitle">"Paquete Listo"</p>
+                    <p class="term-description">Es el paquete de todo lo que el equipo terminó y que funciona correctamente al final de un Sprint. Es como entregar una nueva versión mejorada del producto, lista para que el cliente la use.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section" id="eventos">
+            <h2 class="category-title">Eventos (Las "Reuniones" del Sprint)</h2>
+            <div class="terms-grid">
+                <div class="term-card" data-category="eventos">
+                    <h3 class="term-title">Sprint</h3>
+                    <p class="term-subtitle">"Período de Trabajo Corto"</p>
+                    <p class="term-description">Es un período de trabajo corto (usualmente de 1 a 4 semanas) en el que el equipo se enfoca en terminar un grupo pequeño de tareas. Es como un miniproyecto con una fecha fija de entrega.</p>
+                </div>
+                <div class="term-card" data-category="eventos">
+                    <h3 class="term-title">Sprint Planning</h3>
+                    <p class="term-subtitle">"Reunión de Planificación"</p>
+                    <p class="term-description">Es la reunión al inicio de cada Sprint. El equipo responde: "¿Qué vamos a hacer estas dos semanas y cómo lo vamos a hacer?".</p>
+                </div>
+                <div class="term-card" data-category="eventos">
+                    <h3 class="term-title">Daily Scrum</h3>
+                    <p class="term-subtitle">"Reunión Diaria de Pie"</p>
+                    <p class="term-description">Es una reunión superrápida (15 minutos) donde el equipo se sincroniza. Cada uno dice: "¿Qué hice ayer? ¿Qué haré hoy? ¿Hay algo que me está frenando?".</p>
+                </div>
+                <div class="term-card" data-category="eventos">
+                    <h3 class="term-title">Sprint Review</h3>
+                    <p class="term-subtitle">"Feria de Muestras" o "Demostración"</p>
+                    <p class="term-description">Al final del Sprint, el equipo le muestra al cliente (Dueño del Producto) lo que terminó. El cliente da su opinión para saber si van por buen camino.</p>
+                </div>
+                <div class="term-card" data-category="eventos">
+                    <h3 class="term-title">Sprint Retrospective</h3>
+                    <p class="term-subtitle">"Reunión de Mejora" del equipo</p>
+                    <p class="term-description">Después de la demostración, el equipo solo reflexiona: "¿Cómo nos fue trabajando juntos? ¿Qué podemos mejorar para el próximo Sprint?".</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section" id="roles">
+            <h2 class="category-title">Roles (Los "Personajes" del Equipo)</h2>
+            <div class="terms-grid">
+                <div class="term-card" data-category="roles">
+                    <h3 class="term-title">Product Owner (Dueño del Producto)</h3>
+                    <p class="term-subtitle">"Voz del Cliente"</p>
+                    <p class="term-description">Es la persona que sabe mejor que nadie lo que el cliente necesita y quiere. Su trabajo es decidir QUÉ se construye y en qué orden, para que el producto tenga el mayor valor posible.</p>
+                </div>
+                <div class="term-card" data-category="roles">
+                    <h3 class="term-title">Scrum Master</h3>
+                    <p class="term-subtitle">"Facilitador" o "Entrenador"</p>
+                    <p class="term-description">No es el jefe. Su misión es ayudar al equipo a seguir las reglas de Scrum, quitar obstáculos que los frenan y asegurarse de que las reuniones sean productivas. Se enfoca en CÓMO se trabaja.</p>
+                </div>
+                <div class="term-card" data-category="roles">
+                    <h3 class="term-title">Development Team (Equipo de Desarrollo)</h3>
+                    <p class="term-subtitle">"Hacedores"</p>
+                    <p class="term-description">Son los programadores, diseñadores, testers, etc. que realmente construyen el producto. Es un equipo auto-organizado, lo que significa que ellos mismos deciden CÓMO van a hacer el trabajo y quién hace qué.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section" id="conceptos">
+            <h2 class="category-title">Conceptos Clave (Las "Ideas" Importantes)</h2>
+            <div class="terms-grid">
+                <div class="term-card" data-category="conceptos">
+                    <h3 class="term-title">Ágil</h3>
+                    <p class="term-description">Una forma de trabajar que valora adaptarse al cambio y entregar valor frecuentemente, en lugar de seguir un plan rígido de principio a fin.</p>
+                </div>
+                <div class="term-card" data-category="conceptos">
+                    <h3 class="term-title">Auto-organizado</h3>
+                    <p class="term-description">Significa que el equipo de desarrollo tiene la libertad y la responsabilidad de decidir por sí mismo la mejor manera de hacer su trabajo. No hay un jefe que les diga cómo hacer las cosas paso a paso.</p>
+                </div>
+                <div class="term-card" data-category="conceptos">
+                    <h3 class="term-title">Time-box</h3>
+                    <p class="term-subtitle">"Tiempo Límite Fijo"</p>
+                    <p class="term-description">Es poner un tiempo límite fijo a una reunión o a un evento. Por ejemplo, la reunión diaria siempre será de 15 minutos, ni un minuto más. Esto ayuda a mantener el enfoque y la eficiencia.</p>
+                </div>
+                <div class="term-card" data-category="conceptos">
+                    <h3 class="term-title">Stakeholders</h3>
+                    <p class="term-subtitle">"Personas Interesadas"</p>
+                    <p class="term-description">Son todas las personas interesadas en el proyecto. Básicamente, cualquier persona a la que le afecte el resultado (el cliente final, los jefes, los usuarios, etc.).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Glosario de Scrum - Desarrollado por Hayder Fino y Mary Castellanos</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const termCards = document.querySelectorAll('.term-card');
+            const categorySections = document.querySelectorAll('.category-section');
+            
+            // Función para buscar términos
+            function searchTerms() {
+                const searchTerm = searchInput.value.toLowerCase();
+                let hasResults = false;
+                
+                termCards.forEach(card => {
+                    const title = card.querySelector('.term-title').textContent.toLowerCase();
+                    const subtitle = card.querySelector('.term-subtitle')?.textContent.toLowerCase() || '';
+                    const description = card.querySelector('.term-description').textContent.toLowerCase();
+                    
+                    const matches = title.includes(searchTerm) || 
+                                   subtitle.includes(searchTerm) || 
+                                   description.includes(searchTerm);
+                    
+                    if (matches) {
+                        card.style.display = 'block';
+                        
+                        // Resaltar el texto coincidente
+                        if (searchTerm) {
+                            highlightText(card, searchTerm);
+                        } else {
+                            removeHighlight(card);
+                        }
+                        
+                        hasResults = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Mostrar/ocultar secciones según si tienen resultados
+                categorySections.forEach(section => {
+                    const visibleCards = section.querySelectorAll('.term-card[style="display: block"]');
+                    if (visibleCards.length > 0) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+                
+                // Mostrar mensaje si no hay resultados
+                const noResultsElement = document.querySelector('.no-results');
+                if (!hasResults && searchTerm) {
+                    if (!noResultsElement) {
+                        const noResults = document.createElement('div');
+                        noResults.className = 'no-results';
+                        noResults.textContent = `No se encontraron resultados para "${searchTerm}"`;
+                        document.querySelector('.glossary-container').appendChild(noResults);
+                    }
+                } else if (noResultsElement) {
+                    noResultsElement.remove();
+                }
+            }
+            
+            // Función para resaltar texto
+            function highlightText(element, searchTerm) {
+                const title = element.querySelector('.term-title');
+                const subtitle = element.querySelector('.term-subtitle');
+                const description = element.querySelector('.term-description');
+                
+                [title, subtitle, description].forEach(el => {
+                    if (el) {
+                        const text = el.textContent;
+                        const regex = new RegExp(`(${searchTerm})`, 'gi');
+                        const newText = text.replace(regex, '<span class="highlight">$1</span>');
+                        el.innerHTML = newText;
+                    }
+                });
+            }
+            
+            // Función para quitar resaltado
+            function removeHighlight(element) {
+                const title = element.querySelector('.term-title');
+                const subtitle = element.querySelector('.term-subtitle');
+                const description = element.querySelector('.term-description');
+                
+                [title, subtitle, description].forEach(el => {
+                    if (el) {
+                        el.innerHTML = el.textContent;
+                    }
+                });
+            }
+            
+            // Función para filtrar por categoría
+            function filterByCategory(category) {
+                categoryButtons.forEach(btn => {
+                    if (btn.dataset.category === category) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                
+                if (category === 'all') {
+                    termCards.forEach(card => {
+                        card.style.display = 'block';
+                    });
+                    categorySections.forEach(section => {
+                        section.style.display = 'block';
+                    });
+                } else {
+                    termCards.forEach(card => {
+                        if (card.dataset.category === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    categorySections.forEach(section => {
+                        if (section.id === category) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                }
+                
+                // Limpiar búsqueda al cambiar categoría
+                searchInput.value = '';
+                removeHighlightFromAll();
+            }
+            
+            // Función para quitar resaltado de todas las tarjetas
+            function removeHighlightFromAll() {
+                termCards.forEach(card => {
+                    removeHighlight(card);
+                });
+            }
+            
+            // Event listeners
+            searchInput.addEventListener('input', searchTerms);
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterByCategory(this.dataset.category);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
